@@ -26,9 +26,5 @@
          </div>
       </div>
       <!-- wk-feature-detail-end -->
-
-      <!-- wk-price-area-start -->
-     @include('frontend.pricings')
-      <!-- wk-price-area-end -->
    </main>
 @endsection

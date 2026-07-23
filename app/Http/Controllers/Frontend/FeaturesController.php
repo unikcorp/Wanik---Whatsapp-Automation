@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Post;
-use App\Models\Plan;
 use App\Traits\Seo;
 
 class FeaturesController extends Controller
@@ -40,13 +39,11 @@ class FeaturesController extends Controller
 
         abort_if(empty($feature),404);
 
-        $plans = Plan::where('status',1)->where('is_featured',1)->latest()->get();
-
         $meta['title'] = $feature->title ?? '';
         $meta['description'] = $feature->excerpt->value ?? '';
         $meta['preview'] = $feature->preview->value ?? '';
 
         $this->pageMetaData($meta);
-        return view('frontend.features.show',compact('plans','feature'));
+        return view('frontend.features.show',compact('feature'));
     }
 }

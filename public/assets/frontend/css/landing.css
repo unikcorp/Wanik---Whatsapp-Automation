@@ -817,7 +817,9 @@
 .wk-pagehead {
   position: relative;
   padding: 150px 0 60px;
-  background: linear-gradient(180deg, #E3F8EA 0%, #FFFFFF 100%);
+  /* Holds the mint tone longer (instead of fading to white almost immediately)
+     so inner pages read as green as the homepage hero. */
+  background: linear-gradient(180deg, #E3F8EA 0%, #E3F8EA 65%, #FFFFFF 100%);
   text-align: center;
 }
 @media (max-width: 991px) {
