@@ -1,0 +1,96 @@
+/*
+ * Size guards for admin-uploaded images (Page Settings).
+ * Uploaded images can be any resolution/aspect ratio; these rules keep
+ * each slot's box size fixed so a mismatched upload can't break the layout.
+ */
+
+/* Large banner/illustration slots: never overflow their container,
+   keep native aspect ratio. */
+.tp-hero__thumb img,
+.tp-app__thumb img,
+.tp-cta__thumb img,
+.tp-platform__thumb img,
+.tp-account__thumb img,
+.tp-integration__big-thumb img,
+.tp-testimonial__thumb img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Main Hero Image (Theme 2): the two floating side illustrations
+   (Hero Left/Right Image) were dropped from this section entirely --
+   they required a fixed box, but the uploaded JPGs vary in aspect ratio
+   (one is portrait, others landscape), which either crushed them small
+   or revealed gray letterbox bars. Simpler and more reliable: one clean
+   image, natural aspect ratio preserved, scales to fit its column. */
+.tp-hero__thumb-2 > img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Integration section's floating icon badges, and Theme 1's hero side
+   badges (both use .tp-pulse-border / .tp-hero__thumb-icon span at a
+   fixed 80x80 in the theme's own CSS already). */
+.tp-pulse-border img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Hero-adjacent illustration pair (sits right under the big hero heading,
+   needs to hold visual weight against that large heading text). Fixed
+   box so left/right always match. */
+.tp-app__thumb-sm-1 img,
+.tp-app__thumb-sm-2 img {
+    width: 340px;
+    height: 227px;
+    object-fit: contain;
+}
+
+/* Medium illustration graphics (why-choose button art, floating account
+   cards, footer artwork). These were never tiny icons in the original
+   design -- they had no size limit at all and rendered at whatever
+   resolution was uploaded. Fixed box for consistency across uploads. */
+.tp-choose__thumb-sm img,
+.tp-account__sm-img-1 img,
+.tp-account__sm-img-2 img,
+.tp-footer__thumb-sm img {
+    width: 220px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* App Store / Play Store style badges ("Also available mobile apps"):
+   wide rectangular buttons, not square icons. */
+.tp-account__img-1 img,
+.tp-account__img-2 img {
+    width: 160px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Secondary CTA logo (kept small, distinct from the big cta thumbnail). */
+.tp-cta__thumb-2 img {
+    width: 160px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Footer bottom logo: match the header/offcanvas logo box. */
+.tp-footer-bottom__logo img {
+    width: 157px;
+    height: 45px;
+    object-fit: contain;
+}
+
+/* Brand/partner logo carousel: had no size limit at all, so a single
+   uploaded logo could render at full native resolution, blow out the
+   section height, and overflow into the sections below it. Fixed box
+   so every partner logo displays at the same size. */
+.tp-brand__item img {
+    width: 160px;
+    height: 60px;
+    object-fit: contain;
+}

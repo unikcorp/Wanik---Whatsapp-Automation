@@ -1,0 +1,64 @@
+/*
+ * Wanik brand theme override — black & green, matching the logo.
+ * Overrides the template's default navy/blue/pink/yellow theme variables.
+ * Backgrounds stay light; only accent/heading/border colors shift to green/black.
+ */
+:root {
+    /* Core theme colors (buttons, headings, primary accents) */
+    --tp-theme-1: #101820;      /* was navy #141774 -> near-black */
+    --tp-theme-2: #22C55E;      /* was blue #017EFA -> green */
+    --tp-theme-3: #16A34A;      /* was blue #0B4DF5 -> darker green */
+    --tp-theme-primary: #22C55E; /* was undefined -> green (mobile menu socials) */
+    --tp-heading-primary: #101820; /* was navy #141774 -> near-black */
+
+    /* Accent colors used for icons, badges, decorative dots */
+    --tp-common-sky: #4ADE80;    /* was blue #45CCFE -> light green */
+    --tp-common-sky-2: #34D399;  /* was blue #3EB7FD -> teal-green */
+    --tp-common-pink: #15803D;   /* was pink #F85797 -> deep green */
+    --tp-common-yellow: #86EFAC; /* was yellow #FDC85D -> pale green */
+    --tp-common-blue: #22C55E;   /* was undefined -> green (social icon variant) */
+
+    /* Neutral / background tints -- brighter, more saturated mint (still light) */
+    --tp-common-white-2: #D9F2E3; /* was lavender #BDBEEC */
+    --tp-grey-1: #CBEDD9;         /* was lavender #BDBEEC */
+    --tp-grey-2: #E3F8EA;         /* was light blue #E8F6FF */
+    --tp-border-1: #D3F3DF;       /* was light blue #EDF5FA */
+    --tp-border-2: #CCF0DC;       /* was light blue #DCEDF9 */
+    --tp-border-3: #101820;       /* was purple #2C2F94 -> near-black */
+    --tp-border-4: #CCF0DC;       /* was light blue #DCEDF9 */
+}
+
+/* Off-white page canvas (home, pricing, about, features, blogs, contact) --
+   content cards/sections stay pure white on top of it for contrast. */
+body {
+    background-color: #F1FBF5;
+}
+
+/* Slimmer navbar (Theme 1 header) */
+.tp-header__menu-space {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.tp-header__main-menu1 ul li a {
+    padding: 18px 0;
+}
+.tp-header__logo img {
+    max-height: 72px;
+    width: auto;
+}
+.tp-header__right .tp-btn {
+    height: 42px;
+    line-height: 42px;
+    padding: 0 26px;
+}
+.tp-header__main-menu nav ul li a {
+    padding: 18px 0;
+}
+.tp-header__right-two .tp-btn-blue,
+.tp-header__right-two .tp-btn-blue-square {
+    height: 42px;
+    line-height: 42px;
+    padding: 0 26px;
+}
+
+
