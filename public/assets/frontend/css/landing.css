@@ -469,6 +469,14 @@
   max-width: 30px;
   max-height: 30px;
 }
+.wk-feature-card__icon i {
+  font-size: 22px;
+  color: var(--tp-theme-2);
+}
+.tp-service__icon i {
+  font-size: 40px;
+  color: var(--tp-common-white);
+}
 .wk-feature-card__title {
   font-size: 19px;
   font-weight: 700;
@@ -1017,6 +1025,18 @@
   width: 48px;
   height: 48px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+.wk-stat-item__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--tp-theme-2);
+  font-size: 22px;
   flex-shrink: 0;
 }
 .wk-stat-item h4 {
@@ -1691,4 +1711,104 @@ textarea.wk-input.wk-textarea {
 .wk-auth-signup a {
   color: var(--tp-theme-2);
   font-weight: 700;
+}
+
+/* 3-phone overlapping mockup showcase (Auto Responder feature page) */
+.wk-phone-showcase {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 560px;
+  background: transparent;
+  margin-bottom: 40px;
+}
+.wk-phone-showcase__frame {
+  position: relative;
+  flex-shrink: 0;
+  border: 8px solid #101820;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #101820;
+  box-shadow: 0 25px 50px -12px rgba(16, 24, 32, 0.35);
+}
+.wk-phone-showcase__frame--center {
+  width: 240px;
+  height: 500px;
+  z-index: 3;
+}
+.wk-phone-showcase__frame--left,
+.wk-phone-showcase__frame--right {
+  width: 200px;
+  height: 420px;
+  transform: translateY(14px) scale(0.94);
+  filter: brightness(0.92);
+}
+.wk-phone-showcase__frame--left {
+  z-index: 1;
+  margin-right: -60px;
+}
+.wk-phone-showcase__frame--right {
+  z-index: 2;
+  margin-left: -60px;
+}
+.wk-phone-showcase__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.wk-phone-showcase__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+.wk-phone-showcase__img.is-active {
+  opacity: 1;
+}
+@media (max-width: 991px) {
+  .wk-phone-showcase {
+    height: 460px;
+  }
+  .wk-phone-showcase__frame--center {
+    width: 200px;
+    height: 420px;
+  }
+  .wk-phone-showcase__frame--left,
+  .wk-phone-showcase__frame--right {
+    width: 170px;
+    height: 360px;
+  }
+  .wk-phone-showcase__frame--left {
+    margin-right: -45px;
+  }
+  .wk-phone-showcase__frame--right {
+    margin-left: -45px;
+  }
+}
+@media (max-width: 575px) {
+  .wk-phone-showcase {
+    height: 380px;
+    overflow: hidden;
+  }
+  .wk-phone-showcase__frame--center {
+    width: 190px;
+    height: 380px;
+  }
+  .wk-phone-showcase__frame--left,
+  .wk-phone-showcase__frame--right {
+    width: 140px;
+    height: 300px;
+  }
+  .wk-phone-showcase__frame--left {
+    margin-right: -70px;
+  }
+  .wk-phone-showcase__frame--right {
+    margin-left: -70px;
+  }
 }

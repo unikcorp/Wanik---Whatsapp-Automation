@@ -20,7 +20,7 @@ return [
 
     'primary_data' => [
         'logo' => 'assets/frontend/img/site/logo.png',
-        'footer_logo' => 'assets/frontend/img/site/logo-light.png',
+        'footer_logo' => 'assets/frontend/img/logo/logo_light.png',
         'favicon' => 'assets/frontend/img/site/favicon.png',
         'contact_email' => 'info@unikcorp.in',
         'contact_phone' => '9447778024',
@@ -51,17 +51,16 @@ return [
     ],
 
     'contact-page' => [
-        'address' => 'Vayanashala Jn, Adoor, Kerala',
-        'country' => 'India',
+        'address' => 'Adoor',
+        'country' => 'India, Kerala',
         'map_link' => null,
         'contact1' => '9447778328',
-        'contact2' => '9447778328',
         'email1' => 'info@unikcorp.in',
         'email2' => 'support@unikcorp.in',
     ],
 
     'why-choose' => [
-        'title' => 'Why choose WhaTSender 🎖️',
+        'title' => 'Why choose Wanik 🎖️',
         'subtitle' => 'Get start',
         'left_button_link' => '/pricing',
         'right_button_link' => '/pricing',

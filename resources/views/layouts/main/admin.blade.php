@@ -142,12 +142,6 @@
     </a>
   </li>
    <li class="nav-item">
-    <a class="nav-link {{ Request::is('admin/about*') ? 'active' : '' }}" href="{{ route('admin.about.index') }}">
-      <i class="fi fi-rs-comment-question"></i>
-      <span class="nav-link-text">{{ __('About Us') }}</span>
-    </a>
-  </li>
-   <li class="nav-item">
     <a class="nav-link {{ Request::is('admin/partner*') ? 'active' : '' }}" href="{{ route('admin.partner.index') }}">
       <i class="fi  fi-rs-animated-icon"></i>
       <span class="nav-link-text">{{ __('Partners') }}</span>

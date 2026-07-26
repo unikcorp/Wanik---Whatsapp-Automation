@@ -333,7 +333,7 @@ if (!function_exists('get_features')) {
             return (object) [
                 'title' => $feature['title'],
                 'slug' => $feature['slug'],
-                'preview' => (object) ['value' => $feature['preview_image']],
+                'icon' => $feature['icon'] ?? 'fas fa-star',
                 'banner' => (object) ['value' => $feature['banner_image']],
                 'excerpt' => (object) ['value' => $feature['excerpt']],
                 'longDescription' => (object) ['value' => $feature['main_description']],

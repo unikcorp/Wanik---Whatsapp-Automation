@@ -78,10 +78,10 @@
     object-fit: contain;
 }
 
-/* Footer bottom logo: match the header/offcanvas logo box. */
+/* Footer bottom logo: slightly larger than the header/offcanvas logo box. */
 .tp-footer-bottom__logo img {
-    width: 157px;
-    height: 45px;
+    width: 196px;
+    height: 56px;
     object-fit: contain;
 }
 

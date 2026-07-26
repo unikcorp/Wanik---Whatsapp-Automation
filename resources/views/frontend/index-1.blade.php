@@ -74,7 +74,7 @@
             <div class="col-xl-4 col-lg-4 col-md-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
                <div class="wk-feature-card">
                   <div class="wk-feature-card__icon">
-                     <img src="{{ asset($feature->preview->value ?? '') }}" alt="">
+                     <i class="{{ $feature->icon ?? 'fas fa-star' }}"></i>
                   </div>
                   <h4 class="wk-feature-card__title"><a href="{{ url('feature/'.$feature->slug) }}">{{ Str::limit($feature->title,24) }}</a></h4>
                   <p class="wk-feature-card__desc">{{ Str::limit($feature->excerpt->value ?? '',100) }}</p>

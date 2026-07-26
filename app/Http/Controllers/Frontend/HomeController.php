@@ -82,11 +82,8 @@ class HomeController extends Controller
      */
     public function about()
     {
-        $about = get_option('about',true);
         $counter = get_option('counter',true);
-        $descriptions = explode('<br>',$about->description ?? '');
-        $facilities = explode(',',$about->facilities ?? '');
-       
+
         $features = get_features(true, 6);
 
         $teams = Post::where('type','team')->with('excerpt','preview')->latest()->get()->map(function($query){
@@ -100,11 +97,9 @@ class HomeController extends Controller
 
         $faqs = Post::where('type','faq')->where('featured',1)->where('lang',app()->getLocale())->with('excerpt')->latest()->get();
 
-        $plans = Plan::where('status',1)->where('is_featured',1)->latest()->get();
-
          $this->metadata('seo_about');
 
-        return view('frontend.about',compact('about','counter','descriptions','facilities','features','teams','faqs','plans'));
+        return view('frontend.about',compact('counter','features','teams','faqs'));
     }
 
 

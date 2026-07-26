@@ -12,15 +12,14 @@
                   <div class="wk-contact-card">
                      <div class="wk-contact-card__icon"><i class="fas fa-map-marker-alt"></i></div>
                      <h4>{{ __('Visit Us Daily') }}</h4>
-                     <a href="{{ $contact_page->map_link ?? '' }}" target="_blank">{{ $contact_page->address ?? '' }}<br>{{ $contact_page->country ?? '' }}</a>
+                     <a href="{{ $contact_page->map_link ?? '' }}" target="_blank"><strong>Unik Corp</strong><br>{{ $contact_page->address ?? '' }}<br>{{ $contact_page->country ?? '' }}</a>
                   </div>
                </div>
                <div class="col-xl-4 col-lg-4 col-md-4 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
                   <div class="wk-contact-card">
                      <div class="wk-contact-card__icon"><i class="fas fa-phone-volume"></i></div>
                      <h4>{{ __('Contact Us') }}</h4>
-                     <a href="tel:{{ $contact_page->contact1 ?? '' }}">{{ $contact_page->contact1 ?? '' }}<br>
-                        {{ $contact_page->contact2 ?? '' }}</a>
+                     <a href="tel:{{ $contact_page->contact1 ?? '' }}">{{ $contact_page->contact1 ?? '' }}</a>
                   </div>
                </div>
                <div class="col-xl-4 col-lg-4 col-md-4 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".3s">

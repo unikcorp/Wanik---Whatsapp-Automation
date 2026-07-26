@@ -6,8 +6,8 @@
  <div class="col-xl-4 col-lg-4 col-md-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".5s">
    <div class="tp-service__item tp-service__inner-item service-inner mb-20">
       <div class="tp-service__icon">
-         <img src="{{ asset($feature->preview->value ?? '') }}" alt="">
-      </div> 
+         <i class="{{ $feature->icon ?? 'fas fa-star' }}"></i>
+      </div>
       <div class="tp-service__content">
          <h4 class="tp-service__title-sm"><a href="{{ url('feature/'.$feature->slug) }}">{{ Str::limit($feature->title,20) }}</a></h4>
          <p>{{  Str::limit($feature->excerpt->value ?? '',100) }}</p>

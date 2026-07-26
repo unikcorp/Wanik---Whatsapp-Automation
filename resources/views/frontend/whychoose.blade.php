@@ -23,27 +23,27 @@
 <div class="wk-section wk-section--grey">
    <div class="container">
       <div class="row g-4">
-         <div class="col-xl-4 col-lg-4 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".1s">
+         <div class="col-xl-4 col-lg-4 d-flex justify-content-center wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".1s">
             <div class="wk-stat-item">
-               <img src="{{ asset(get_option('why-choose',true, true)->left_block_image ?? '') }}" alt="">
+               <span class="wk-stat-item__icon"><i class="fas fa-user-check"></i></span>
                <div>
                   <h4><span class="counter">{{ get_option('why-choose',true, true)->left_block_value ?? '' }}</span></h4>
                   <span>{{ get_option('why-choose',true, true)->left_block_title ?? '' }}</span>
                </div>
             </div>
          </div>
-         <div class="col-xl-4 col-lg-4 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
+         <div class="col-xl-4 col-lg-4 d-flex justify-content-center wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
             <div class="wk-stat-item">
-               <img src="{{ asset(get_option('why-choose',true, true)->center_block_image ?? '') }}" alt="">
+               <span class="wk-stat-item__icon"><i class="fas fa-users"></i></span>
                <div>
                   <h4><span class="counter">{{ get_option('why-choose',true, true)->center_block_value ?? '' }}</span></h4>
                   <span>{{ get_option('why-choose',true, true)->center_block_title ?? '' }}</span>
                </div>
             </div>
          </div>
-         <div class="col-xl-4 col-lg-4 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".3s">
+         <div class="col-xl-4 col-lg-4 d-flex justify-content-center wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".3s">
             <div class="wk-stat-item">
-               <img src="{{ asset(get_option('why-choose',true, true)->right_block_image ?? '') }}" alt="">
+               <span class="wk-stat-item__icon"><i class="fas fa-star"></i></span>
                <div>
                   <h4><span class="counter">{{ get_option('why-choose',true, true)->right_block_value ?? '' }}</span></h4>
                   <span>{{ get_option('why-choose',true, true)->right_block_title ?? '' }}</span>

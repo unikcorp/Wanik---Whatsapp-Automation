@@ -2,48 +2,44 @@
 @section('content')
 @include('frontend.layouts.header')
  <main>
-      @include('frontend.sections.page-banner', ['title' => $about->breadcrumb_title ?? __('About us'), 'crumb' => __('About us')])
+      @include('frontend.sections.page-banner', ['title' => new \Illuminate\Support\HtmlString('About <span style="color:var(--tp-theme-2)">Wanik</span>'), 'crumb' => __('About us')])
 
       <!-- wk-about-intro-start -->
       <div class="wk-section">
          <div class="container">
             <div class="wk-section__head wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".1s">
                <div class="wk-eyebrow"><span></span>{{ __('About Company') }}</div>
-               <h2 class="wk-section__title">{{ $about->section_title ?? '' }}</h2>
+               <h2 class="wk-section__title">Over 5 + years of experience in the IT Industry & Tech service</h2>
             </div>
             <div class="row g-4 align-items-center">
                <div class="col-xl-6 col-lg-6 wow tpfadeLeft" data-wow-duration=".7s" data-wow-delay=".2s">
                   <div class="wk-about__gallery">
                      <div class="wk-about__gallery-main">
-                        <img src="{{ asset($about->about_image_1 ?? '') }}" alt="">
+                        <img src="{{ asset('uploads/23/03/1678140418eqwc9ocl8MfpeP0fEznT.png') }}" alt="">
                      </div>
                      <div class="wk-about__gallery-side">
                         <div class="wk-about__stat">
-                           <strong>{{ $about->experience ?? '' }}</strong>
-                           <span>{{ $about->experience_title ?? '' }}</span>
+                           <strong>12</strong>
+                           <span>Years of Experience</span>
                         </div>
-                        <img src="{{ asset($about->about_image_2 ?? '') }}" alt="">
+                        <img src="{{ asset('uploads/23/03/16781404191Btcr8D8FJTBo3SiTcQA.png') }}" alt="">
                      </div>
                   </div>
                </div>
                <div class="col-xl-6 col-lg-6 wow tpfadeRight" data-wow-duration=".7s" data-wow-delay=".3s">
                   <div class="wk-about__content">
-                     @foreach($descriptions as $description)
-                     <p class="wk-section__subtitle" style="text-align:left;">{{ $description }}</p>
-                     @endforeach
+                     <p class="wk-section__subtitle" style="text-align:left;">Lorem ipsum dolor sit amet enim. Etiam ullamcorper. Suspendisse a pellentesque dui, non felis. Maecenas malesuada elit lectus felis, malesuada ultricies. Curabitur et ligula. Ut molestie a, ultricies porta</p>
+                     <p class="wk-section__subtitle" style="text-align:left;">Lorem ipsum dolor sit amet enim. Etiam ullamcorper. Suspendisse a pellentesque dui, non felis. Maecenas malesuada elit lectus felis,</p>
                   </div>
                   <ul class="wk-about__list">
-                     @foreach($facilities as $facility)
-                     <li><i class="far fa-check"></i> {{ $facility }}</li>
-                     @endforeach
+                     <li><i class="far fa-check"></i> Fast support</li>
+                     <li><i class="far fa-check"></i> Stable api response</li>
+                     <li><i class="far fa-check"></i> Reasonable price</li>
+                     <li><i class="far fa-check"></i> User-friendly UX</li>
+                     <li><i class="far fa-check"></i> Regular features update</li>
                   </ul>
                   <div class="wk-hero__actions">
-                     @if(!empty($about->button_title))
-                     <a class="wk-btn wk-btn-primary" href="{{ $about->button_link }}">{{ $about->button_title }}</a>
-                     @endif
-                     @if(!empty($about->introducing_video))
-                     <a class="wk-about__play popup-video" href="{{ $about->introducing_video }}"><i class="fas fa-play"></i></a>
-                     @endif
+                     <a class="wk-btn wk-btn-primary" href="{{ url('/features') }}">Check our work</a>
                   </div>
                </div>
             </div>
@@ -63,7 +59,7 @@
                <div class="col-xl-4 col-lg-4 col-md-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
                   <div class="wk-feature-card">
                      <div class="wk-feature-card__icon">
-                        <img src="{{ asset($feature->preview->value ?? '') }}" alt="">
+                        <i class="{{ $feature->icon ?? 'fas fa-star' }}"></i>
                      </div>
                      <h4 class="wk-feature-card__title"><a href="{{ url('feature/'.$feature->slug) }}">{{ Str::limit($feature->title,20) }}</a></h4>
                      <p>{{ Str::limit($feature->excerpt->value ?? '',100) }}</p>
@@ -86,7 +82,7 @@
             <div class="row g-4">
                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".1s">
                   <div class="wk-stat-item">
-                     <img src="{{ asset('assets/frontend/img/counter/counter-7.png') }}" alt="">
+                     <span class="wk-stat-item__icon"><i class="fas fa-award"></i></span>
                      <div>
                         <h4><span class="counter">{{ $counter->experience ?? '' }}</span>+</h4>
                         <span>{{ __('Years of Experience') }}</span>
@@ -95,7 +91,7 @@
                </div>
                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
                   <div class="wk-stat-item">
-                     <img src="{{ asset('assets/frontend/img/counter/counter-6.png') }}" alt="">
+                     <span class="wk-stat-item__icon"><i class="fas fa-users"></i></span>
                      <div>
                         <h4><span class="counter">{{ $counter->active_customers ?? '' }}</span>+</h4>
                         <span>{{ __('Active Customers') }}</span>
@@ -104,7 +100,7 @@
                </div>
                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".3s">
                   <div class="wk-stat-item">
-                     <img src="{{ asset('assets/frontend/img/counter/counter-5.png') }}" alt="">
+                     <span class="wk-stat-item__icon"><i class="fas fa-star"></i></span>
                      <div>
                         <h4><span class="counter">{{ $counter->positive_reviews ?? '' }}</span>+</h4>
                         <span>{{ __('Positive Reviews') }}</span>
@@ -113,7 +109,7 @@
                </div>
                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".4s">
                   <div class="wk-stat-item">
-                     <img src="{{ asset('assets/frontend/img/counter/counter-8.png') }}" alt="">
+                     <span class="wk-stat-item__icon"><i class="fas fa-thumbs-up"></i></span>
                      <div>
                         <h4><span class="counter">{{ $counter->satisfied_customers ?? '' }}</span>+</h4>
                         <span>{{ __('Satisfied customers') }}</span>
@@ -124,10 +120,6 @@
          </div>
       </div>
       <!-- wk-about-stats-end -->
-
-      <!-- wk-price-area-start -->
-      @include('frontend.pricings')
-      <!-- wk-price-area-end -->
 
       <!-- wk-about-team-start -->
       <div class="wk-section wk-section--grey">
