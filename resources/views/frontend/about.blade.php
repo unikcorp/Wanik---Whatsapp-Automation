@@ -15,21 +15,21 @@
                <div class="col-xl-6 col-lg-6 wow tpfadeLeft" data-wow-duration=".7s" data-wow-delay=".2s">
                   <div class="wk-about__gallery">
                      <div class="wk-about__gallery-main">
-                        <img src="{{ asset('uploads/23/03/1678140418eqwc9ocl8MfpeP0fEznT.png') }}" alt="">
+                        <img src="{{ asset('assets/frontend/img/about/about1.png') }}" alt="">
                      </div>
                      <div class="wk-about__gallery-side">
                         <div class="wk-about__stat">
-                           <strong>12</strong>
+                           <strong>5+</strong>
                            <span>Years of Experience</span>
                         </div>
-                        <img src="{{ asset('uploads/23/03/16781404191Btcr8D8FJTBo3SiTcQA.png') }}" alt="">
+                        <img src="{{ asset('assets/frontend/img/about/about2.png') }}" alt="">
                      </div>
                   </div>
                </div>
                <div class="col-xl-6 col-lg-6 wow tpfadeRight" data-wow-duration=".7s" data-wow-delay=".3s">
                   <div class="wk-about__content">
-                     <p class="wk-section__subtitle" style="text-align:left;">Lorem ipsum dolor sit amet enim. Etiam ullamcorper. Suspendisse a pellentesque dui, non felis. Maecenas malesuada elit lectus felis, malesuada ultricies. Curabitur et ligula. Ut molestie a, ultricies porta</p>
-                     <p class="wk-section__subtitle" style="text-align:left;">Lorem ipsum dolor sit amet enim. Etiam ullamcorper. Suspendisse a pellentesque dui, non felis. Maecenas malesuada elit lectus felis,</p>
+                     <p class="wk-section__subtitle" style="text-align:left;">Wanik is a technology solutions company that partners with businesses to design and implement innovative digital solutions across software, products, and IT services. We combine strategic thinking with cutting-edge technology to streamline operations, enhance productivity, and unlock growth opportunities across diverse industries.</p>
+                     <p class="wk-section__subtitle" style="text-align:left;">Our mission centers on empowering clients to succeed by delivering scalable, integrated IT solutions that solve complex business challenges.</p>
                   </div>
                   <ul class="wk-about__list">
                      <li><i class="far fa-check"></i> Fast support</li>
