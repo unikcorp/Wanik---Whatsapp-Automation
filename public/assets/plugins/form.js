@@ -1,5 +1,6 @@
 "use strict"
 $.fn.initFormValidation = function () {
+    return this.each(function () {
         var validator = $(this).validate({
             errorClass: 'is-invalid',
             highlight: function (element, errorClass) {
@@ -44,7 +45,8 @@ $.fn.initFormValidation = function () {
                 validator.form();
             }
         });
-    };
+    });
+};
 
 $.ajaxSetup({
     headers: {
@@ -66,7 +68,7 @@ $(document).on('submit', '.ajaxform', function (e) {
     let $submitBtn = $this.find('.submit-button');
     let $oldSubmitBtn = $submitBtn.html();
 
-    if ($ajaxform.valid()) {
+    if ($this.valid()) {
         $.ajax({
             type: 'POST',
             url: this.action,
@@ -104,7 +106,7 @@ $(document).on('submit', '.ajaxform_instant_reload', function (e) {
     let $submitBtn = $this.find('.submit-btn');
     let $oldSubmitBtn = $submitBtn.html();
 
-    if ($ajaxform_instant_reload.valid()) {
+    if ($this.valid()) {
         $.ajax({
             type: 'POST',
             url: this.action,
@@ -146,7 +148,7 @@ $(document).on('submit', '.ajaxform_instant_reload_after_confirm', function (e) 
     let $submitBtn = $this.find('.submit-btn');
     let $oldSubmitBtn = $submitBtn.html();
 
-    if ($ajaxform_instant_reload_after_confirm.valid()) {
+    if ($this.valid()) {
         let icon = $(this).find('.submit-btn').data('icon') ?? 'fas fa-warning';
         let action = this.action
         let formData = new FormData(this)
@@ -216,7 +218,7 @@ $(document).on('submit', '.ajaxform_reset_form', function (e) {
     let $submitBtn = $this.find('.submit-button');
     let $oldSubmitBtn = $submitBtn.html();
 
-    if ($ajaxform_reset_form.valid()) {
+    if ($this.valid()) {
         $.ajax({
             type: 'POST',
             url: this.action,

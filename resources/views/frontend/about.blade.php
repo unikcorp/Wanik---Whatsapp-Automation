@@ -121,47 +121,6 @@
       </div>
       <!-- wk-about-stats-end -->
 
-      <!-- wk-about-team-start -->
-      <div class="wk-section wk-section--grey">
-         <div class="container">
-            <div class="wk-section__head wk-section__head--split wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".1s">
-               <h2 class="wk-section__title">{{ __('Meet with our team') }}</h2>
-               <div class="wk-hero__actions" style="margin-bottom:0;">
-                  <a class="wk-btn wk-btn-outline" href="{{ url('/team') }}">{{ __('All Team Member') }}</a>
-                  <a class="wk-btn wk-btn-primary" href="{{ url('/contact') }}">{{ __('Join our Team') }}</a>
-               </div>
-            </div>
-            <div class="row g-4">
-               @foreach($teams as $team)
-               <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow tpfadeUp" data-wow-duration=".7s" data-wow-delay=".2s">
-                  <div class="wk-team-card">
-                     <div class="wk-team-card__thumb">
-                        <img src="{{ asset($team['avatar'] ?? '') }}" alt="">
-                     </div>
-                     <h4 class="wk-team-card__name">{{ $team['name'] ?? '' }}</h4>
-                     <span class="wk-team-card__role">{{ $team['position'] ?? '' }}</span>
-                     <div class="wk-team-card__social">
-                       @if(!empty($team['socials']->facebook))
-                       <a href="{{ $team['socials']->facebook }}"><i class="fab fa-facebook-f"></i></a>
-                       @endif
-                       @if(!empty($team['socials']->twitter))
-                       <a href="{{ $team['socials']->twitter }}"><i class="fab fa-twitter"></i></a>
-                       @endif
-                       @if(!empty($team['socials']->linkedin))
-                       <a href="{{ $team['socials']->linkedin }}"><i class="fab fa-linkedin"></i></a>
-                       @endif
-                       @if(!empty($team['socials']->instagram))
-                       <a href="{{ $team['socials']->instagram }}"><i class="fab fa-instagram"></i></a>
-                       @endif
-                     </div>
-                  </div>
-               </div>
-               @endforeach
-            </div>
-         </div>
-      </div>
-      <!-- wk-about-team-end -->
-
       @include('frontend.sections.faq-accordion', ['faqs' => $faqs])
    </main>
 @endsection

@@ -120,7 +120,7 @@
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label>{{ __('Select File') }}</label>
-                                                <input id="phone" type="file" class="form-control" name="file" required="" />
+                                                <input id="file" type="file" class="form-control" name="file" required="" />
                                                <small>{{__(' Supported file type:')}}</small> <small class="text-danger">{{ __('jpg,jpeg,png,webp,pdf,docx,xlsx,csv,txt') }}</small>
                                             </div>
                                             

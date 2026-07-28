@@ -5,6 +5,14 @@ import routes from './routes.js'
 import { init, cleanup } from './whatsapp.js'
 import cors from 'cors'
 
+process.on('uncaughtException', (err) => {
+    console.error('Uncaught exception (ignored to keep server alive):', err)
+})
+
+process.on('unhandledRejection', (err) => {
+    console.error('Unhandled rejection (ignored to keep server alive):', err)
+})
+
 const app = express()
 
 const host = process.env.WA_SERVER_HOST || undefined

@@ -215,8 +215,16 @@ trait Whatsapp
                 'txt'=>'document'
             ];
             
-            $content[$extentions[$file_type]]=['url' => asset($data['attachment'])];
-           
+            // Send the local filesystem path instead of an HTTP URL so the
+            // WhatsApp service (same host) reads the file directly. Fetching
+            // it back over HTTP would call into this app's own single-request
+            // dev server while it's still busy handling this request, which
+            // deadlocks until the outgoing request times out.
+            $relativePath = ltrim(parse_url($data['attachment'], PHP_URL_PATH), '/');
+            $localPath = public_path($relativePath);
+
+            $content[$extentions[$file_type]]=['url' => $localPath];
+
         }
         elseif ($type == 'text-with-button') {
             $buttons=[];
