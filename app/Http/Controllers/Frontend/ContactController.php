@@ -8,6 +8,7 @@ use App\Mail\ContactMail;
 use Mail;
 use Session;
 use App\Traits\Seo;
+use Throwable;
 class ContactController extends Controller
 {
     use Seo;
@@ -56,7 +57,7 @@ class ContactController extends Controller
            Session::flash('success',__('Thanks for contact with us we will contact you soon'));
 
            return back();
-      } catch (Exception $e) {
+      } catch (Throwable $e) {
           Session::flash('error',__('Something wrong'));
 
           return back();
