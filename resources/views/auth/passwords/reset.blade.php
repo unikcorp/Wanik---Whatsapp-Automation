@@ -62,7 +62,8 @@
 
                             <div class="tp-mail">
                               <label for="mail">{{ __('Password') }}</label>
-                               <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+                               <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" minlength="8" maxlength="16" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,16}$" title="{{ __('8-16 characters with uppercase, lowercase and at least one special character') }}">
+                              <small class="form-text text-muted">{{ __('8-16 characters, must include uppercase, lowercase and at least one special character. Numbers optional.') }}</small>
                               @error('password')
                               <span class="invalid-feedback" role="alert">
                               <strong>{{ $message }}</strong>
@@ -72,7 +73,7 @@
 
                             <div class="tp-mail">
                               <label for="mail">{{ __('Confirm Password') }}</label>
-                               <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                               <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password" minlength="8" maxlength="16">
                               @error('password')
                               <span class="invalid-feedback" role="alert">
                               <strong>{{ $message }}</strong>

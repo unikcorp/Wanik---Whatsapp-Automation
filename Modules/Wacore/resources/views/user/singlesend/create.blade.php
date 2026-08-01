@@ -512,7 +512,7 @@
                               </div>
                             </div>
                              <div class="tab-pane fade" id="mode_7" role="tabpanel" aria-labelledby="profile-tab4">
-                                <form method="POST" action="{{ route('user.sent.customtext','text-with-location') }}" class="ajaxform_instant_reload">
+                                 <form method="POST" action="{{ route('user.sent.customtext','text-with-location') }}" class="ajaxform_reset_form">
                                     @csrf
                                     <div class="row">
                                         <div class="col-sm-6">

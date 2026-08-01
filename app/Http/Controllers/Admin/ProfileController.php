@@ -9,6 +9,7 @@ use Auth;
 use Storage;
 use Hash;
 use Str;
+use Illuminate\Validation\Rules\Password;
 class ProfileController extends Controller
 {
     /**
@@ -35,7 +36,7 @@ class ProfileController extends Controller
 
         if ($type == 'password') {
             $validatedData = $request->validate([
-                'password'      => ['required', 'string', 'min:8', 'max:100', 'confirmed'],
+                'password'      => ['required', 'string', 'confirmed', Password::min(8)->max(16)->mixedCase()->symbols()],
                 'oldpassword' => ['required', 'string'],
             ]);
 

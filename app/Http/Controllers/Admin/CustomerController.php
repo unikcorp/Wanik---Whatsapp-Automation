@@ -11,6 +11,7 @@ use App\Traits\Notifications;
 use DB;
 use Auth;
 use Hash;
+use Illuminate\Validation\Rules\Password;
 class CustomerController extends Controller
 {
     
@@ -37,9 +38,9 @@ class CustomerController extends Controller
         $type = $request->type ?? '';
 
         $totalCustomers= User::where('role','user')->count();
-        $totalActiveCustomers= User::where('role','user')->where('status',1)->count();
+        $totalActiveCustomers= User::where('role','user')->where('status',1)->where(function($q){ $q->whereNull('will_expire')->orWhere('will_expire','>',now()); })->count();
         $totalSuspendedCustomers= User::where('role','user')->where('status',0)->count();
-        $totalExpiredCustomers= User::where('role','user')->where('will_expire','<=',now())->count();
+        $totalExpiredCustomers= User::where('role','user')->where('status',1)->where('will_expire','<=',now())->count();
 
 
         return view('admin.customers.index',compact('customers','request','type','totalCustomers','totalActiveCustomers','totalSuspendedCustomers','totalExpiredCustomers'));
@@ -83,7 +84,7 @@ class CustomerController extends Controller
     public function update(Request $request, $id)
     {
         $validatedData = $request->validate([
-            'password' => ['nullable', 'min:8', 'max:100'],
+            'password' => ['nullable', Password::min(8)->max(16)->mixedCase()->symbols()],
             'name'     => ['required', 'string'],
             'email'    => 'required|email|unique:users,email,'.$id,
             'phone'    => 'nullable|numeric|unique:users,phone,'.$id,

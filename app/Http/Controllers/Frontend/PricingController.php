@@ -12,6 +12,7 @@ use Str;
 use Auth;
 use App\Traits\Seo;
 use Session;
+use Illuminate\Validation\Rules\Password;
 class PricingController extends Controller
 {
 
@@ -63,7 +64,15 @@ class PricingController extends Controller
         $request->validate([
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => [
+                'required',
+                'string',
+                'confirmed',
+                'regex:/^\S+$/',
+                Password::min(8)->max(64)->mixedCase()->numbers()->symbols(),
+            ],
+        ], [
+            'password.regex' => __('The password must not contain spaces.'),
         ]);
 
         $plan = Plan::where('status',1)->findorFail($id);

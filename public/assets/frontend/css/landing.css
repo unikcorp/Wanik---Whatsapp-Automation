@@ -1826,6 +1826,84 @@ textarea.wk-input.wk-textarea {
   font-weight: 700;
 }
 
+/* -- password requirements checklist + strength meter -- */
+.wk-pass-requirements {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+}
+@media (max-width: 380px) {
+  .wk-pass-requirements {
+    grid-template-columns: 1fr;
+  }
+}
+.wk-pass-requirements li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tp-text-body);
+  transition: color 0.2s ease;
+}
+.wk-pass-requirements li i {
+  font-size: 12px;
+  color: #c7ccd1;
+  transition: color 0.2s ease;
+}
+.wk-pass-requirements li.met {
+  color: #198754;
+}
+.wk-pass-requirements li.met i {
+  color: #198754;
+}
+.wk-pass-strength {
+  margin-top: 12px;
+}
+.wk-pass-strength__bar {
+  height: 6px;
+  border-radius: 6px;
+  background: #eef1f4;
+  overflow: hidden;
+}
+.wk-pass-strength__bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 6px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.wk-pass-strength__bar span.weak {
+  background: #e63946;
+}
+.wk-pass-strength__bar span.fair {
+  background: #f4a300;
+}
+.wk-pass-strength__bar span.good {
+  background: #3aa0ff;
+}
+.wk-pass-strength__bar span.strong {
+  background: #22c55e;
+}
+.wk-pass-strength__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tp-text-body);
+}
+.wk-pass-strength__label b {
+  color: var(--tp-theme-1);
+}
+.wk-auth-field .invalid-feedback {
+  display: block;
+  min-height: 0;
+}
+.wk-auth-field .invalid-feedback:empty {
+  display: none;
+}
+
 /* 3-phone overlapping mockup showcase (Auto Responder feature page) */
 .wk-phone-showcase {
   position: relative;

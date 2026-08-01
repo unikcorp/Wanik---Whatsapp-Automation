@@ -32,11 +32,12 @@
 						</div>
 						<div class="form-group">
 							<label for="password">Password</label>
-							<input type="password" placeholder="Enter password" name="password" class="form-control" id="password" required="" value="" autocomplete="off">
+							<input type="password" placeholder="Enter password" name="password" class="form-control" id="password" required="" value="" autocomplete="new-password" minlength="8" maxlength="16" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,16}$" title="8-16 characters with uppercase, lowercase and at least one special character">
+								<small class="form-text text-muted">8-16 characters, must include uppercase, lowercase and at least one special character. Numbers optional.</small>
 						</div>
 						<div class="form-group">
 							<label for="password_confirmation">Password</label>
-							<input type="password" placeholder="Confirm Password" name="password_confirmation" class="form-control" id="password_confirmation" required="" value="" autocomplete="off">
+							<input type="password" placeholder="Confirm Password" name="password_confirmation" class="form-control" id="password_confirmation" required="" value="" autocomplete="new-password" minlength="8" maxlength="16">
 						</div>
 
 						<div class="form-group">

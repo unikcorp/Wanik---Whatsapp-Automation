@@ -39,7 +39,16 @@
 								<span class="description">{{ __('Transactions') }}</span>
 							</div>
 							<div>
-								<span class="badge badge-{{ $customer->status == 1 ? 'success' : 'danger' }} badge-sm"><small>{{ $customer->status == 1 ? 'Active' : 'Suspended' }}</small></span>
+								@php
+									$isExpired = $customer->will_expire && \Carbon\Carbon::parse($customer->will_expire)->isPast();
+								@endphp
+								@if($customer->status != 1)
+								<span class="badge badge-danger badge-sm"><small>Suspended</small></span>
+								@elseif($isExpired)
+								<span class="badge badge-warning badge-sm"><small>Expired</small></span>
+								@else
+								<span class="badge badge-success badge-sm"><small>Active</small></span>
+								@endif
 								<span class="description">{{ __('Status') }}</span>
 							</div>
 						</div>

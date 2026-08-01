@@ -155,9 +155,16 @@
 								{{ $customer->will_expire }}
 							</td>
 							<td>
-								<span class="badge badge-{{ $customer->status == 1 ? 'success' : 'danger' }}">
-									{{ $customer->status == 1 ? 'Active' : 'Suspended' }}
-								</span>
+								@php
+									$isExpired = $customer->will_expire && \Carbon\Carbon::parse($customer->will_expire)->isPast();
+								@endphp
+								@if($customer->status != 1)
+								<span class="badge badge-danger">Suspended</span>
+								@elseif($isExpired)
+								<span class="badge badge-warning">Expired</span>
+								@else
+								<span class="badge badge-success">Active</span>
+								@endif
 							</td>
 							
 							<td class="text-center">

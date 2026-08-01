@@ -81,13 +81,14 @@
                 <div class="from-group row mt-2">
                     <label class="col-lg-12">{{ __('New Password') }}</label>
                     <div class="col-lg-12">
-                       <input type="password" name="password" required="" class="form-control">
+                       <input type="password" name="password" required="" class="form-control" minlength="8" maxlength="16" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,16}$" title="{{ __('8-16 characters with uppercase, lowercase and at least one special character') }}">
+                       <small class="form-text text-muted">{{ __('8-16 characters, must include uppercase, lowercase and at least one special character. Numbers optional.') }}</small>
                     </div>
                 </div>
                 <div class="from-group row mt-2">
                     <label class="col-lg-12">{{ __('Confirm Password') }}</label>
                     <div class="col-lg-12">
-                        <input type="password" name="password_confirmation" required="" class="form-control">
+                        <input type="password" name="password_confirmation" required="" class="form-control" minlength="8" maxlength="16">
                     </div>
                 </div>
                  <div class="from-group row mt-3">

@@ -71,17 +71,25 @@ class CronController extends Controller
 
       foreach ($schedulemessages as $key => $schedulemessage) {
 
-            $schedule=Schedulemessage::where('id',$schedulemessage->id)->with('user','contacts')->first();
-           
-            $response = $this->sentRequest($schedulemessage);
-            if ($response == 200) {
-                $schedule->status='delivered';
-            }
-            else{
-                $schedule->status='rejected';
-            }
+            try {
+                $schedule=Schedulemessage::where('id',$schedulemessage->id)->with('user','contacts')->first();
 
-            $schedule->save();       
+                if (!$schedule) {
+                    continue;
+                }
+
+                $response = $this->sentRequest($schedulemessage);
+
+                $schedule->status = $response == 200 ? 'delivered' : 'rejected';
+                $schedule->save();
+            } catch (\Throwable $e) {
+                report($e);
+
+                // Make sure a failure here never leaves the message stuck on
+                // "processing" forever (it would never be retried, since only
+                // "pending" messages are picked up on the next run).
+                Schedulemessage::where('id',$schedulemessage->id)->update(['status'=>'rejected']);
+            }
       }
 
        return "Cron job executed";
@@ -93,8 +101,22 @@ class CronController extends Controller
      */
     public function sentRequest($data)
     {
+        try {
+            return $this->sendScheduledMessage($data);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return 500;
+        }
+    }
+
+    /**
+     * @throws \Throwable
+     */
+    protected function sendScheduledMessage($data)
+    {
         if (getUserPlanData('messages_limit',$data->user_id) == false) {
-            return '';
+            return 500;
         }
 
         if (!empty($data->template)) {
@@ -136,7 +158,7 @@ class CronController extends Controller
         
         $device_id=$data->device_id;
         $from = $data->device->phone;
-        $status=null;
+        $status=200;
 
         foreach ($data->contacts as $key => $contact) {
 
@@ -158,7 +180,7 @@ class CronController extends Controller
                     $response= $this->messageSend($message,$device_id,$contact->phone,$type,true);
                 }
 
-                if ($response['status'] == 200) {
+                if (($response['status'] ?? null) == 200) {
                     $logs['user_id']=$data->user_id;
                     $logs['device_id']=$device_id;
                     $logs['from']=$from;
@@ -166,10 +188,10 @@ class CronController extends Controller
                     $logs['type']='schedule-message';
                     $this->saveLog($logs);
                 }
-
-
-                $status=200;
-            } catch (Exception $e) {
+                else{
+                    $status=500;
+                }
+            } catch (\Throwable $e) {
                 $status=500;
             }
         }

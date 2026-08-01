@@ -50,9 +50,12 @@
 				</div>
 				@endforeach
 				<hr>
+				@php
+					$isActive = Auth::user()->plan_id == $plan->id && Auth::user()->will_expire !== null && Auth::user()->will_expire > now();
+				@endphp
 				<a class="btn btn-block  btn-neutral" href="{{ route('user.subscription.show',$plan->id) }}">
-						<i class="{{  Auth::user()->plan_id == $plan->id ? 'fa fa-check' : 'fa fa-plus-circle' }} " ></i>
-				 	{{ Auth::user()->plan_id == $plan->id ? __('Activated') :  __('Subscribe') }}
+						<i class="{{ $isActive ? 'fa fa-check' : 'fa fa-plus-circle' }} " ></i>
+				 	{{ $isActive ? __('Activated') :  __('Subscribe') }}
 				</a>
 			</div>
 		</div>

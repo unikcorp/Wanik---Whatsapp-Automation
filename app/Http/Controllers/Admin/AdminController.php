@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Illuminate\Validation\Rules\Password;
 class AdminController extends Controller
 {
     public function __construct(){
@@ -55,7 +56,7 @@ class AdminController extends Controller
             'name' => 'required|max:50',
             'roles' => 'required',
             'email' => 'required|max:100|email|unique:users',
-            'password' => 'required|min:6|confirmed',
+            'password' => ['required', 'confirmed', Password::min(8)->max(16)->mixedCase()->symbols()],
         ]);
 
         // Create New User
@@ -110,7 +111,7 @@ class AdminController extends Controller
         $request->validate([
             'name' => 'required|max:50',
             'email' => 'required|max:100|email|unique:users,email,' . $id,
-            'password' => 'nullable|min:6|confirmed',
+            'password' => ['nullable', 'confirmed', Password::min(8)->max(16)->mixedCase()->symbols()],
         ]);
 
 
