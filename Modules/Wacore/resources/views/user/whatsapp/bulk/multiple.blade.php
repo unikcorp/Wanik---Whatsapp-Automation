@@ -122,11 +122,15 @@
 					<textarea class="form-control" required="" id="wa_message" maxlength="1000"></textarea>
 					<span class="text-danger message_alert none">{{ __('Add The Message') }}</span>
 				</div>
+				<div class="form-group">
+					<label>{{ __('Attach File') }} <small class="text-muted">({{ __('optional') }})</small></label>
+					<input type="file" class="form-control" id="wa_file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.csv,.txt">
+				</div>
 			</div>
 			<div class="modal-header">
 				<button type="button" class="btn btn-outline-primary" data-dismiss="modal">{{ __('Close') }}</button>
 				<button class="btn btn-outline-primary add_custom_row" type="submit">{{ __('Add Now') }}</button>
-			</div>	
+			</div>
 		</div>
 	</div>
 </div>

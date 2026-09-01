@@ -59,6 +59,11 @@ class ConcurrentStore extends EventEmitter {
                 this.smartAutoSave().catch(console.error);
             }, this.config.autoSaveInterval);
         }
+
+        // **Remove any orphaned .tmp files left behind by a crash/restart mid-write**
+        this.cleanupOrphanedTempFiles().catch(error => {
+            console.error('Error cleaning up orphaned temp files:', error.message);
+        });
     }
 
     // **Auto-save inteligente que no borra datos durante sync**
@@ -342,6 +347,39 @@ class ConcurrentStore extends EventEmitter {
                 // Ignore cleanup errors
             }
             throw error;
+        }
+    }
+
+    // **Remove stale .tmp files left behind by a crash/restart mid-write**
+    async cleanupOrphanedTempFiles() {
+        const dir = path.dirname(this.config.storeFile);
+        const base = path.basename(this.config.storeFile);
+        const prefix = base + '.tmp.';
+        const staleThresholdMs = 60000; // skip anything newer than this - it may still be mid-write
+
+        let entries;
+        try {
+            entries = await fs.readdir(dir);
+        } catch (error) {
+            return;
+        }
+
+        for (const entry of entries) {
+            if (!entry.startsWith(prefix)) continue;
+
+            const suffix = entry.slice(prefix.length);
+            if (!/^\d+$/.test(suffix)) continue;
+
+            const fullPath = path.join(dir, entry);
+            try {
+                const stats = await fs.stat(fullPath);
+                if (Date.now() - stats.mtimeMs < staleThresholdMs) continue;
+
+                await fs.unlink(fullPath);
+                console.log('Removed orphaned temp store file: ' + entry);
+            } catch (error) {
+                // Already removed or inaccessible - ignore
+            }
         }
     }
 

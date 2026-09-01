@@ -16,7 +16,7 @@ use App\Models\Group;
 use Carbon\Carbon;
 use App\Traits\Whatsapp;
 use Http;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Str;
 class BulkController extends Controller
 {
@@ -67,19 +67,28 @@ class BulkController extends Controller
      */
     public function store(Request $request)
     {
-        
-        
+
+
         $validated = $request->validate([
             'phone'   => 'required|numeric',
             'message' => 'required|max:1000',
             'device' => 'required',
+            'file' => 'nullable|mimes:jpg,jpeg,png,webp,pdf,docx,xlsx,csv,txt|max:1000',
         ]);
 
-        
+
         $device=Device::where('user_id',Auth::id())->where('status',1)->findorFail($request->device);
         $phone=str_replace('+', '', $request->phone);
 
-        $whatsapp= $this->messageSend($request->all(),$device->id,$phone,'plain-text',false,100);
+        $type='plain-text';
+        $data=$request->all();
+
+        if ($request->hasFile('file')) {
+            $data['attachment']=$this->saveFile($request,'file');
+            $type='text-with-media';
+        }
+
+        $whatsapp= $this->messageSend($data,$device->id,$phone,$type,false,100);
 
         if ($whatsapp['status'] != 200) {
             return response()->json([
@@ -187,7 +196,7 @@ class BulkController extends Controller
             
           }
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
 
            return response()->json(['error'=>'Request Failed'],401);
         }

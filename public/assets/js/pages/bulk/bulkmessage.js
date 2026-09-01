@@ -28,6 +28,8 @@ const base_url= $('#base_url').val();
 const csrf = $("input[name=_token]").val();
 const form_link=$('#bulk_message_link').val();
 
+var rowFiles={};
+
 $('.csv').on('change',function(){
 	$('.tbody').html('');	
 	var files = event.target.files;
@@ -87,6 +89,8 @@ $('.csv').on('change',function(){
 
 $(document).on('click','.remove',function(){
 	var row=$(this).data('target');
+	var rowKey=$(row).data('row');
+	delete rowFiles[rowKey];
 	$(row).remove();
 	$('.total_records').html($('.rows').length);
 });
@@ -114,7 +118,7 @@ $(document).on('click','.add_custom_row',function(){
 
 	let device=$('#device_custom').val();
 	let device_number=$("#device_custom option:selected").text();;
-	
+	var attachedFile=$('#wa_file')[0].files[0] || null;
 
 	if (isExist($('#to').val()) == false) {
 		is_valid = false;
@@ -131,7 +135,7 @@ $(document).on('click','.add_custom_row',function(){
 			var numberWitOutSpace = numberWithSpace.replace(/\s/g, "");
 			var parsedPhone = parseInt(numberWitOutSpace);
 
-			
+
 
 			if (!isNaN(parsedPhone) && parsedPhone.toString() === number) {
 				console.log(parsedPhone);
@@ -139,8 +143,14 @@ $(document).on('click','.add_custom_row',function(){
 					var rows= $('.rows').length;
 					rows++;
 
+					if (attachedFile) {
+						rowFiles[rows] = attachedFile;
+					}
+
+					var fileTag = attachedFile ? `<br><span class="badge badge-info">${attachedFile.name}</span>` : '';
+
 					var html=`<tr class="row${rows} rows" data-row="${rows}">
-					
+
 					<td class="col-3"><span class="receiver_user">${parsedPhone}</span>
 					<a href="javascript:void(0)" data-target=".row${rows}" class="btn btn-outline-danger remove btn-sm remove_btn_${rows}"><i class="fa fa-trash"></i></a>
 					<input type="hidden" name="phone" value="${parsedPhone}" class="number_${rows}" required="">
@@ -149,13 +159,13 @@ $(document).on('click','.add_custom_row',function(){
 					${device_number}
 					<input type="hidden" name="device" value="${device}" class="device_${rows}" required="">
 					</td>
-					<td class="col-5"><textarea class="form-control message_${rows}" name="message" required="">${$('#wa_message').val()}</textarea></td>
+					<td class="col-5"><textarea class="form-control message_${rows}" name="message" required="">${$('#wa_message').val()}</textarea>${fileTag}</td>
 					<td class="col-2 "><span class="badge badge-warning badge_${rows}">Waiting</span></td>
 
 					</tr>`;
 
 					$('.tbody').append(html);
-					
+
 					$('.total_records').html($('.rows').length);
 				}
 			}
@@ -165,6 +175,7 @@ $(document).on('click','.add_custom_row',function(){
 
 		$('#to').val('');
 		$('#wa_message').val('');
+		$('#wa_file').val('');
 		ToastAlert('success','New Contact Added Successfully');
 	}
 	
@@ -321,10 +332,31 @@ function submitRequests(param) {
 			'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
 		}
 	});
+
+	var attachedFile = rowFiles[param] || null;
+	var ajaxData, ajaxProcessData, ajaxContentType;
+
+	if (attachedFile) {
+		ajaxData = new FormData();
+		ajaxData.append('phone', phone_num);
+		ajaxData.append('device', device);
+		ajaxData.append('message', message);
+		ajaxData.append('file', attachedFile);
+		ajaxProcessData = false;
+		ajaxContentType = false;
+	}
+	else {
+		ajaxData = {phone: phone_num, device:device, message:message};
+		ajaxProcessData = true;
+		ajaxContentType = 'application/x-www-form-urlencoded; charset=UTF-8';
+	}
+
 	$.ajax({
 		type: 'POST',
 		url: form_link,
-		data: {phone: phone_num, device:device,message:message},
+		data: ajaxData,
+		processData: ajaxProcessData,
+		contentType: ajaxContentType,
 		dataType: 'json',
 		beforeSend: function() {
 			$('.message_'+param).attr('disabled','disable');
@@ -333,8 +365,9 @@ function submitRequests(param) {
 			$('#add_record').attr('disabled','disable');
 			$('#import_record').attr('disabled','disable');
 		},
-		success: function(response){ 
-			
+		success: function(response){
+
+			delete rowFiles[param];
 			arrayRemove(param);
 			$('.badge_'+param).removeClass('badge-warning');
 			$('.badge_'+param).removeClass('badge-danger');
@@ -375,6 +408,7 @@ function submitRequests(param) {
 			$('#add_record').removeAttr('disabled');
 			$('#import_record').removeAttr('disabled');
 			//Notify('error', xhr);
+			delete rowFiles[param];
 			arrayRemove(param);
 			if (sendble_rows.length != 0) {
 								
