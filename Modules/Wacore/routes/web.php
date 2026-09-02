@@ -48,6 +48,10 @@ Route::group(['prefix' => 'user', 'as' => 'user.', 'middleware' => ['auth','user
 
    //bulk sender routes
    Route::post('/bulk-messages',                          [USER\BulkController::class,'store'])->name('bulk-message.store');
+   Route::post('/bulk-messages/queue',                    [USER\BulkController::class,'queueStore'])->name('bulk-message.queue.store');
+   Route::put('/bulk-messages/queue/{id}',                 [USER\BulkController::class,'queueUpdate'])->name('bulk-message.queue.update');
+   Route::delete('/bulk-messages/queue/{id}',              [USER\BulkController::class,'queueDestroy'])->name('bulk-message.queue.destroy');
+   Route::delete('/bulk-message/destroy-all',              [USER\BulkController::class,'destroyAll'])->name('bulk-message.destroy-all');
    Route::resource('/bulk-message',                       USER\BulkController::class);
    Route::get('bulk-message/template-with-message/create',[USER\BulkController::class,'templateWithMessage']);
    Route::get('/sent-bulk-with-template/{id}/{groupid}/{deviceid}', [USER\BulkController::class,'sendBulkToContacts']);

@@ -135,6 +135,43 @@
 	</div>
 </div>
 
+<div class="modal fade" id="editRecord" tabindex="-1" aria-labelledby="editRecordLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4>{{ __('Edit Row') }}</h4>
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="edit_row_key" value="">
+				<div class="form-group">
+					<label>{{ __('Select Number (From)') }}</label>
+					<select class="form-control" id="edit_device" name="device" required="">
+						@foreach($devices as $device)
+						<option value="{{ $device->id }}">+{{ $device->phone }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="form-group">
+					<label>{{ __('Receiver (To)') }}</label>
+					<input type="text" class="form-control" required="" id="edit_to">
+				</div>
+				<div class="form-group">
+					<label>{{ __('Message') }}</label>
+					<textarea class="form-control" required="" id="edit_message" maxlength="1000"></textarea>
+				</div>
+				<div class="form-group">
+					<label>{{ __('Attach File') }} <small class="text-muted">({{ __('optional, leave empty to keep the current one') }})</small></label>
+					<input type="file" class="form-control" id="edit_file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.csv,.txt">
+				</div>
+			</div>
+			<div class="modal-header">
+				<button type="button" class="btn btn-outline-primary" data-dismiss="modal">{{ __('Close') }}</button>
+				<button class="btn btn-outline-primary save_edit_row" type="submit">{{ __('Save') }}</button>
+			</div>
+		</div>
+	</div>
+</div>
+
 <div class="row justify-content-center">
 	<div class="col-12">
 		<div class="card">
@@ -190,12 +227,15 @@
 
 <input type="hidden" id="base_url" value="{{ url('/') }}">
 <input type="hidden" id="bulk_message_link" value="{{ route('user.bulk-message.store') }}">
+<input type="hidden" id="bulk_queue_store_link" value="{{ route('user.bulk-message.queue.store') }}">
+<input type="hidden" id="bulk_queue_destroy_base" value="{{ url('/user/bulk-messages/queue') }}">
+<input type="hidden" id="initial_queue_data" value='{{ json_encode($queuedRows ?? []) }}'>
 @csrf
 @endsection
 @push('js')
 <script src="{{ asset('assets/vendor/select2/dist/js/select2.min.js') }}"></script>
 <script src="{{ asset('assets/js/pages/bulk/jquery.csv.min.js') }}" ></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.js" integrity="sha512-UOJe4paV6hYWBnS0c9GnIRH8PLm2nFK22uhfAvsTIqd3uwnWsVri1OPn5fJYdLtGY3wB11LGHJ4yPU1WFJeBYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="{{ asset('assets/js/pages/bulk/bulkmessage.js?v=1.3') }}" ></script>
+<script src="{{ asset('assets/js/pages/bulk/bulkmessage.js?v=1.5') }}" ></script>
 
 @endpush

@@ -10,6 +10,7 @@ use App\Http\Requests\Bulkrequest;
 use App\Models\User;
 use App\Models\App;
 use App\Models\Device;
+use App\Models\BulkQueue;
 use App\Models\Contact;
 use App\Models\Template;
 use App\Models\Group;
@@ -49,12 +50,121 @@ class BulkController extends Controller
         return view('wacore::user.whatsapp.bulk.index',compact('posts','total','today_transaction','last30_messages','devices','templates','groups'));
     }
 
+    /**
+     * Remove a single transaction history entry.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $log = Smstransaction::where('user_id',Auth::id())->where('type','bulk-message')->findOrFail($id);
+        $log->delete();
+
+        return response()->json([
+            'message' => __('Transaction deleted successfully..!!'),
+            'redirect' => route('user.bulk-message.index'),
+        ], 200);
+    }
+
+    /**
+     * Clear the entire bulk-message transaction history for the user.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function destroyAll()
+    {
+        Smstransaction::where('user_id',Auth::id())->where('type','bulk-message')->delete();
+
+        return response()->json([
+            'message' => __('All transactions deleted successfully..!!'),
+            'redirect' => route('user.bulk-message.index'),
+        ], 200);
+    }
+
     public function create()
     {
         $devices=Device::where('user_id',Auth::id())->where('status',1)->latest()->get();
         $groups=Group::where('user_id',Auth::id())->with('contacts')->whereHas('contacts')->latest()->get();
+        $queuedRows=BulkQueue::where('user_id',Auth::id())->whereIn('status',['pending','failed'])->latest()->get();
 
-        return view('wacore::user.whatsapp.bulk.multiple',compact('devices','groups'));
+        return view('wacore::user.whatsapp.bulk.multiple',compact('devices','groups','queuedRows'));
+    }
+
+    /**
+     * Persist the not-yet-sent rows of a bulk batch so they survive a page
+     * refresh / closed tab instead of only living in the browser's memory.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function queueStore(Request $request)
+    {
+        $validated = $request->validate([
+            'rows' => 'required|array',
+            'rows.*.phone' => 'required',
+            'rows.*.device' => 'required',
+            'rows.*.message' => 'required',
+        ]);
+
+        $ids = [];
+
+        foreach ($request->rows as $key => $row) {
+            $queue = BulkQueue::create([
+                'user_id' => Auth::id(),
+                'device_id' => $row['device'],
+                'phone' => str_replace('+', '', $row['phone']),
+                'message' => $row['message'],
+                'status' => 'pending',
+            ]);
+
+            $ids[$key] = $queue->id;
+        }
+
+        return response()->json(['ids' => $ids], 200);
+    }
+
+    /**
+     * Manually drop a queued (pending/failed) row, e.g. when the user
+     * removes it from the table before it has been sent.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function queueDestroy($id)
+    {
+        BulkQueue::where('user_id',Auth::id())->where('id',$id)->delete();
+
+        return response()->json(['message' => __('Removed')], 200);
+    }
+
+    /**
+     * Correct a queued (pending/failed) row's phone/device/message before
+     * retrying, e.g. fixing a typo'd number or switching to another device.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function queueUpdate(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'phone' => 'required',
+            'device' => 'required',
+            'message' => 'required|max:1000',
+        ]);
+
+        $queue = BulkQueue::where('user_id',Auth::id())->where('id',$id)->firstOrFail();
+
+        $queue->update([
+            'phone' => str_replace('+', '', $request->phone),
+            'device_id' => $request->device,
+            'message' => $request->message,
+            'status' => 'pending',
+            'error_message' => null,
+        ]);
+
+        return response()->json(['message' => __('Updated')], 200);
     }
 
     
@@ -77,8 +187,30 @@ class BulkController extends Controller
         ]);
 
 
-        $device=Device::where('user_id',Auth::id())->where('status',1)->findorFail($request->device);
         $phone=str_replace('+', '', $request->phone);
+        $device=Device::where('user_id',Auth::id())->where('status',1)->find($request->device);
+
+        $queue = $request->filled('queue_id')
+            ? BulkQueue::where('user_id',Auth::id())->find($request->queue_id)
+            : null;
+
+        if (empty($device)) {
+            $logs['user_id']=Auth::id();
+            $logs['device_id']=$request->device;
+            $logs['to']=$phone;
+            $logs['type']='bulk-message';
+            $logs['status']='failed';
+            $logs['error_message']=__('Device is disconnected or inactive');
+            $this->saveLog($logs);
+
+            if ($queue) {
+                $queue->update(['status' => 'failed', 'error_message' => __('Device is disconnected or inactive')]);
+            }
+
+            return response()->json([
+                    'message' => __('Device is disconnected or inactive'),
+                ], 404);
+        }
 
         $type='plain-text';
         $data=$request->all();
@@ -91,26 +223,45 @@ class BulkController extends Controller
         $whatsapp= $this->messageSend($data,$device->id,$phone,$type,false,100);
 
         if ($whatsapp['status'] != 200) {
+
+           $logs['user_id']=Auth::id();
+           $logs['device_id']=$device->id;
+           $logs['from']=$device->phone ?? null;
+           $logs['to']=$phone;
+           $logs['type']='bulk-message';
+           $logs['status']='failed';
+           $logs['error_message']=$whatsapp['message'] ?? null;
+           $this->saveLog($logs);
+
+            if ($queue) {
+                $queue->update(['status' => 'failed', 'error_message' => $whatsapp['message'] ?? null]);
+            }
+
             return response()->json([
                     'message' => $whatsapp['message'],
                 ], $whatsapp['status']);
         }
 
         else{
-           
+
            $logs['user_id']=Auth::id();
            $logs['device_id']=$device->id;
            $logs['from']=$device->phone ?? null;
            $logs['to']=$phone;
            $logs['type']='bulk-message';
+           $logs['status']='success';
            $this->saveLog($logs);
-           
+
+           if ($queue) {
+               $queue->delete();
+           }
+
            return response()->json([
                     'message' => __('Message sent successfully..!!'),
                 ], 200);
-        } 
-        
-        
+        }
+
+
     }
 
 

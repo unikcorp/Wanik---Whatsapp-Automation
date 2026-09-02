@@ -478,6 +478,8 @@ trait Whatsapp
         $log->to = $data['to'] ?? null;
         $log->template_id = $data['template_id'] ?? null;
         $log->type = $data['type'] ?? null;
+        $log->status = $data['status'] ?? 'success';
+        $log->error_message = $data['error_message'] ?? null;
         $log->save();
     }
 

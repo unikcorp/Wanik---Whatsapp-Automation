@@ -136,8 +136,9 @@
          <div class="card-body">
             <div class="row">
                @if(count($posts) > 0)
-               <div class="col-sm-12">
+               <div class="col-sm-12 d-flex justify-content-between align-items-center flex-wrap">
                   <h4>{{ __('Transaction History') }}</h4>
+                  <a href="javascript:void(0)" class="btn btn-sm btn-danger delete-confirm" data-action="{{ route('user.bulk-message.destroy-all') }}"><i class="fas fa-trash"></i>&nbsp;{{ __('Delete All') }}</a>
                </div>
                <div class="col-sm-12 table-responsive">
                   <table class="table col-12">
@@ -147,7 +148,9 @@
                         	<th>{{ __('Message To') }}</th>
                         	<th>{{ __('Message Type') }}</th>
                         	<th>{{ __('Template name') }}</th>
+                        	<th>{{ __('Status') }}</th>
                         	<th class="text-right">{{ __('Requested At') }}</th>
+                        	<th class="text-right">{{ __('Action') }}</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -164,8 +167,25 @@
                         	<td>
                         		{{ $log->template->title ?? '' }}
                         	</td>
+                        	<td>
+                        		@if(($log->status ?? 'success') == 'failed')
+                        		<span class="badge badge-danger" title="{{ $log->error_message }}">{{ __('Failed') }}</span>
+                        		@else
+                        		<span class="badge badge-success">{{ __('Sent') }}</span>
+                        		@endif
+                        	</td>
                         	<td class="text-right">
                         		{{ $log->created_at->format('d F Y') }}
+                        	</td>
+                        	<td class="text-right">
+                        		<div class="btn-group mb-2">
+                        			<button class="btn btn-neutral btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        				{{ __('Action') }}
+                        			</button>
+                        			<div class="dropdown-menu dropdown-menu-right">
+                        				<a class="dropdown-item has-icon delete-confirm" href="javascript:void(0)" data-action="{{ route('user.bulk-message.destroy',$log->id) }}"><i class="fas fa-trash"></i>{{ __('Remove') }}</a>
+                        			</div>
+                        		</div>
                         	</td>
                         </tr>
                         @endforeach
