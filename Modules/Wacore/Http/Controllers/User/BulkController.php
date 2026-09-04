@@ -110,11 +110,16 @@ class BulkController extends Controller
         $ids = [];
 
         foreach ($request->rows as $key => $row) {
+            $attachment = $request->hasFile("files.$key")
+                ? $this->saveFile($request, "files.$key")
+                : null;
+
             $queue = BulkQueue::create([
                 'user_id' => Auth::id(),
                 'device_id' => $row['device'],
                 'phone' => str_replace('+', '', $row['phone']),
                 'message' => $row['message'],
+                'attachment' => $attachment,
                 'status' => 'pending',
             ]);
 
@@ -156,15 +161,21 @@ class BulkController extends Controller
 
         $queue = BulkQueue::where('user_id',Auth::id())->where('id',$id)->firstOrFail();
 
-        $queue->update([
+        $data = [
             'phone' => str_replace('+', '', $request->phone),
             'device_id' => $request->device,
             'message' => $request->message,
             'status' => 'pending',
             'error_message' => null,
-        ]);
+        ];
 
-        return response()->json(['message' => __('Updated')], 200);
+        if ($request->hasFile('file')) {
+            $data['attachment'] = $this->saveFile($request, 'file');
+        }
+
+        $queue->update($data);
+
+        return response()->json(['message' => __('Updated'), 'attachment' => $queue->attachment], 200);
     }
 
     
@@ -217,6 +228,10 @@ class BulkController extends Controller
 
         if ($request->hasFile('file')) {
             $data['attachment']=$this->saveFile($request,'file');
+            $type='text-with-media';
+        }
+        elseif ($queue && $queue->attachment) {
+            $data['attachment']=$queue->attachment;
             $type='text-with-media';
         }
 

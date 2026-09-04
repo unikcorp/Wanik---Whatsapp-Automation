@@ -9,7 +9,7 @@ class BulkQueue extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'device_id', 'phone', 'message', 'status', 'error_message'];
+    protected $fillable = ['user_id', 'device_id', 'phone', 'message', 'attachment', 'status', 'error_message'];
 
     public function device()
     {

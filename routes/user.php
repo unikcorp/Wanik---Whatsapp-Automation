@@ -85,7 +85,4 @@ Route::group(['prefix' => 'user', 'as' => 'user.', 'middleware' => ['auth','user
 
 });
 
-
-
-
 ?>

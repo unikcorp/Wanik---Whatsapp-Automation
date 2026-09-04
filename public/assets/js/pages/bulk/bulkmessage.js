@@ -37,6 +37,7 @@ $.ajaxSetup({
 });
 
 var rowFiles={};
+var queuedAttachments={};
 
 var deviceNames={};
 $('#device_custom option, #device_import option').each(function(){
@@ -104,10 +105,36 @@ $('.csv').on('change',function(){
 	}
 });
 
+function deleteRow(rowKey) {
+	delete rowFiles[rowKey];
+	delete queuedAttachments[rowKey];
+
+	var queueId=$('.queue_'+rowKey).val();
+	if (queueId) {
+		$.ajax({
+			type: 'DELETE',
+			url: queue_destroy_base+'/'+queueId,
+			dataType: 'json'
+		});
+	}
+
+	$('.row'+rowKey).remove();
+}
+
+$(document).on('click','.delete_all_rows',function(){
+	$('.rows').each(function(){
+		deleteRow($(this).data('row'));
+	});
+
+	$('.total_records').html($('.rows').length);
+	ToastAlert('success', 'All rows deleted');
+});
+
 $(document).on('click','.remove',function(){
 	var row=$(this).data('target');
 	var rowKey=$(row).data('row');
 	delete rowFiles[rowKey];
+	delete queuedAttachments[rowKey];
 
 	var queueId=$('.queue_'+rowKey).val();
 	if (queueId) {
@@ -130,6 +157,16 @@ $(document).on('click','.edit-row',function(){
 	$('#edit_device').val($('.device_'+rowKey).val());
 	$('#edit_message').val($('.message_'+rowKey).val());
 	$('#edit_file').val('');
+
+	var existingFile = rowFiles[rowKey];
+	var existingAttachment = queuedAttachments[rowKey];
+	if (existingFile) {
+		$('#edit_current_file').html('Current file: <strong>'+existingFile.name+'</strong> (leave empty to keep it)').show();
+	} else if (existingAttachment) {
+		$('#edit_current_file').html('Current file: <strong>'+existingAttachment.split('/').pop()+'</strong> (leave empty to keep it)').show();
+	} else {
+		$('#edit_current_file').html('').hide();
+	}
 
 	$('#editRecord').modal('show');
 });
@@ -155,6 +192,7 @@ $(document).on('click','.save_edit_row',function(){
 
 	if (file) {
 		rowFiles[rowKey]=file;
+		delete queuedAttachments[rowKey];
 		$('.file_tag_'+rowKey).html(`<br><span class="badge badge-info">${file.name}</span>`);
 	}
 
@@ -162,11 +200,27 @@ $(document).on('click','.save_edit_row',function(){
 
 	var queueId=$('.queue_'+rowKey).val();
 	if (queueId) {
+		var updateData=new FormData();
+		updateData.append('_method','PUT');
+		updateData.append('phone',phone);
+		updateData.append('device',device);
+		updateData.append('message',message);
+		if (file) {
+			updateData.append('file',file);
+		}
+
 		$.ajax({
-			type: 'PUT',
+			type: 'POST',
 			url: queue_destroy_base+'/'+queueId,
-			data: {phone: phone, device: device, message: message},
-			dataType: 'json'
+			data: updateData,
+			processData: false,
+			contentType: false,
+			dataType: 'json',
+			success: function(response){
+				if (response.attachment) {
+					queuedAttachments[rowKey]=response.attachment;
+				}
+			}
 		});
 	}
 
@@ -195,6 +249,13 @@ function renderInitialQueue() {
 		var badgeClass=isFailed ? 'badge-danger' : 'badge-warning';
 		var badgeText=isFailed ? 'Request Failed :(' : 'Waiting';
 		var deviceLabel=deviceNames[item.device_id] || '';
+		var fileTag='';
+
+		if (item.attachment) {
+			queuedAttachments[key]=item.attachment;
+			var fileName=item.attachment.split('/').pop();
+			fileTag=`<br><span class="badge badge-info">${fileName}</span>`;
+		}
 
 		var html=`<tr class="row${key} rows" data-row="${key}">
 
@@ -208,7 +269,7 @@ function renderInitialQueue() {
 		<span class="device_label_${key}">${deviceLabel}</span>
 		<input type="hidden" name="device" value="${item.device_id}" class="device_${key}" required="">
 		</td>
-		<td class="col-5"><textarea class="form-control message_${key}" name="message" required="">${item.message}</textarea><span class="file_tag_${key}"></span></td>
+		<td class="col-5"><textarea class="form-control message_${key}" name="message" required="">${item.message}</textarea><span class="file_tag_${key}">${fileTag}</span></td>
 		<td class="col-2"><span class="badge ${badgeClass} badge_${key}" title="${item.error_message || ''}">${badgeText}</span></td>
 
 		</tr>`;
@@ -375,10 +436,22 @@ $(document).on('click','.send_now',function(){
 		return;
 	}
 
+	var queueData=new FormData();
+	$.each(unqueuedRows, function(rowKey, row){
+		queueData.append('rows['+rowKey+'][phone]', row.phone);
+		queueData.append('rows['+rowKey+'][device]', row.device);
+		queueData.append('rows['+rowKey+'][message]', row.message);
+		if (rowFiles[rowKey]) {
+			queueData.append('files['+rowKey+']', rowFiles[rowKey]);
+		}
+	});
+
 	$.ajax({
 		type: 'POST',
 		url: queue_store_link,
-		data: {rows: unqueuedRows},
+		data: queueData,
+		processData: false,
+		contentType: false,
 		dataType: 'json',
 		success: function(response){
 			$.each(response.ids, function(rowKey, id){
@@ -609,7 +682,3 @@ function submitRequests(param) {
 		}
 	});
 }
-
-
-
-

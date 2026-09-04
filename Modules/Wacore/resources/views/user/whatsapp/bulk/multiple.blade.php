@@ -162,6 +162,7 @@
 				<div class="form-group">
 					<label>{{ __('Attach File') }} <small class="text-muted">({{ __('optional, leave empty to keep the current one') }})</small></label>
 					<input type="file" class="form-control" id="edit_file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.csv,.txt">
+					<span id="edit_current_file" class="text-muted d-block mt-1" style="display:none;"></span>
 				</div>
 			</div>
 			<div class="modal-header">
@@ -196,7 +197,10 @@
 							<div class="col-sm-2">
 								<button class="btn  btn-neutral btn-sm  send_now float-right" type="button"><i class="ni ni-send"></i>&nbsp&nbsp{{ __('Send Now') }}</button>
 							</div>
-						</div>					
+						</div>
+					</div>
+					<div class="col-12 mt-2">
+						<button class="btn btn-outline-danger btn-sm delete_all_rows float-right" type="button"><i class="fa fa-trash"></i>&nbsp&nbsp{{ __('Delete All') }}</button>
 					</div>
 				</div>
 				<div class="row">
@@ -236,6 +240,6 @@
 <script src="{{ asset('assets/vendor/select2/dist/js/select2.min.js') }}"></script>
 <script src="{{ asset('assets/js/pages/bulk/jquery.csv.min.js') }}" ></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.js" integrity="sha512-UOJe4paV6hYWBnS0c9GnIRH8PLm2nFK22uhfAvsTIqd3uwnWsVri1OPn5fJYdLtGY3wB11LGHJ4yPU1WFJeBYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="{{ asset('assets/js/pages/bulk/bulkmessage.js?v=1.5') }}" ></script>
+<script src="{{ asset('assets/js/pages/bulk/bulkmessage.js?v=1.8') }}" ></script>
 
 @endpush
